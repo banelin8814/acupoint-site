@@ -1,34 +1,392 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acupoint</title>
+<title>穴位美顏 Acupoint｜為你的臉部保養，找到清楚的起點</title>
+<meta name="description" content="為你的臉部保養，找到清楚的起點。穴位美顏用 AR 即時追蹤，把 16 個臉部穴位直接標記在你臉上——位置、手法、注意事項，看到就會按。免費下載。">
+<meta name="apple-itunes-app" content="app-id=6499210069">
+<meta name="theme-color" content="#FAF7F8">
+<link rel="canonical" href="https://acupoint.app/">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="穴位美顏 Acupoint">
+<meta property="og:title" content="穴位美顏｜為你的臉部保養，找到清楚的起點">
+<meta property="og:description" content="打開相機，AR 即時追蹤把 16 個臉部穴位直接標記在你臉上。免費下載。">
+<meta property="og:url" content="https://acupoint.app/">
+<meta property="og:image" content="https://acupoint.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://acupoint.app/assets/og.jpg">
+<meta name="twitter:title" content="穴位美顏｜為你的臉部保養，找到清楚的起點">
+<meta name="twitter:description" content="打開相機，AR 即時追蹤把 16 個臉部穴位直接標記在你臉上。免費下載。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "穴位美顏 Acupoint",
+  "description": "用 AR 即時追蹤把臉部穴位標記在你臉上，搭配引導按壓與七天習慣流程，讓日常自我照護更容易開始。",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "iOS",
+  "url": "https://acupoint.app/",
+  "installUrl": "https://apps.apple.com/app/id6499210069",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "App 內容可以當成醫療判斷嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不可以。內容用於一般自我照護與學習，不構成診斷、治療或醫療建議。按壓時若感到疼痛或不適，請立即停止並諮詢合格專業人員。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "臉部影像會被上傳嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不會。相機影像只在你的 iPhone 上即時處理，不錄製、不儲存、不上傳。登入後的收藏與進度可同步到雲端；使用與診斷資料依隱私權政策處理。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "App 需要付費嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "下載免費，不用先輸入任何付款資訊。部分進階內容屬於付費方案 Acupoint Plus，實際方案與價格以 App 內顯示為準。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我的 iPhone 可以用嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支援 iOS 17（含）以上的 iPhone，也就是 iPhone XS／XR 之後的機型。AR 追蹤使用 iPhone 內建鏡頭，不需要任何外接裝置。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以把 AR 畫面錄下來分享嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。AR 畫面支援一鍵錄影，影片存在你的裝置上，要不要分享、分享給誰，都由你決定。"
+      }
+    }
+  ]
+}
+</script>
 <style>
-  :root { color-scheme: light dark; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    min-height: 100vh; margin: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center;
-    color: #2b2320; background: #fdfbf7; padding: 24px;
-  }
-  @media (prefers-color-scheme: dark) { body { color: #e9e4dd; background: #1b1714; } a { color: #c79a6a; } }
-  h1 { font-size: 2.2rem; margin: 0 0 8px; }
-  p { color: #8a7f74; margin: 0 0 28px; }
-  nav a {
-    display: inline-block; margin: 6px 8px; padding: 10px 20px;
-    color: #9b6a3f; text-decoration: none; border: 1px solid rgba(155,106,63,.4);
-    border-radius: 999px; font-weight: 500;
-  }
-  nav a:hover { background: rgba(155,106,63,.1); }
+:root {
+  --page:
+    linear-gradient(180deg, rgba(223,190,255,.3) 0%, rgba(255,212,212,.22) 34%, rgba(248,246,246,0) 68%),
+    #FAF7F8;
+  --ink: #4B3B55;
+  --ink2: #74657B;
+  --link: #8E4F73;
+  --cta-ink: rgba(75,59,85,.88);
+  --glass-bg: linear-gradient(135deg, rgba(223,190,255,.18), rgba(255,212,212,.18) 55%, rgba(248,224,195,.12)), rgba(255,255,255,.34);
+  --glass-border: rgba(255,255,255,.4);
+  --glass-shadow: 0 12px 22px rgba(203,182,214,.3);
+  --cta-bg: linear-gradient(90deg, rgba(244,165,199,.42), rgba(244,165,199,.18) 38%, rgba(255,255,255,.05) 66%, transparent), rgba(255,255,255,.48);
+  --cta-border: rgba(255,255,255,.42);
+  --pill-bg: rgba(255,255,255,.42);
+  --pill-border: rgba(255,255,255,.5);
+  --badge-bg: rgba(255,255,255,.5);
+  --badge-border: rgba(255,255,255,.55);
+  --badge-ink: #8E4F73;
+  --hairline: rgba(75,59,85,.12);
+  --phone-border: rgba(235,217,232,.9);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { background: #FAF7F8; }
+/* 用 fixed 定位的疊層取代 background-attachment: fixed——iOS Safari 對後者支援不佳 */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: var(--page);
+}
+body {
+  color: var(--ink);
+  font-family: "GenJyuuGothicX", "Hiragino Maru Gothic ProN", "PingFang TC", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+
+/* nav */
+.nav { padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 700; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 4px 18px; border-radius: 20px;
+  background: var(--pill-bg); border: 1px solid var(--pill-border);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: var(--ink); font-size: 13.5px; font-weight: 700;
+}
+.pill:hover, .cta:hover { filter: brightness(1.05); }
+
+/* hero */
+.hero { padding-block: clamp(44px, 8vw, 88px) clamp(56px, 8vw, 96px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px, 5vw, 64px); }
+.hero-copy { flex: 1 1 400px; min-width: 300px; }
+.badge {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 2px 14px; border-radius: 20px;
+  background: var(--badge-bg); border: 1px solid var(--badge-border);
+  color: var(--badge-ink); font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+}
+.hero h1 { font-size: clamp(32px, 5vw, 48px); margin: 18px 0 14px; text-wrap: pretty; }
+.hero .lede { font-size: clamp(14.5px, 1.6vw, 16.5px); line-height: 1.9; color: var(--ink2); margin-bottom: 26px; max-width: 460px; text-wrap: pretty; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.cta {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 52px; border-radius: 26px; padding: 6px 24px;
+  background: var(--cta-bg); border: 1px solid var(--cta-border);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 8px 16px rgba(75,59,85,.16);
+  color: var(--cta-ink); font-weight: 700; font-size: 16px;
+}
+/* phone */
+.hero-phone { flex: 0 1 360px; margin: 0 auto; }
+.phone { width: min(344px, 90vw); }
+.phone img { display: block; width: 100%; height: auto; }
+
+/* sections */
+section { padding-bottom: clamp(56px, 8vw, 96px); }
+.kicker { font-size: 11px; letter-spacing: 1.8px; font-weight: 500; color: var(--ink2); }
+h2 { font-size: clamp(24px, 3.2vw, 32px); margin-bottom: 8px; }
+.sub { font-size: 14px; color: var(--ink2); margin-bottom: 28px; line-height: 1.8; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.card {
+  border-radius: 16px; padding: 22px; min-height: 168px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow);
+  display: flex; flex-direction: column;
+}
+.card h3 { font-size: 19px; margin: 12px 0 6px; }
+.card p { font-size: 13px; color: var(--ink2); line-height: 1.8; }
+
+/* how it works */
+.steps { display: grid; gap: 26px; max-width: 720px; }
+.step { display: flex; gap: 18px; align-items: flex-start; }
+.step .n {
+  width: 36px; height: 36px; border-radius: 50%; flex: none; margin-top: 2px;
+  display: grid; place-items: center;
+  background: var(--badge-bg); border: 1.5px solid var(--badge-border);
+  color: var(--badge-ink); font-size: 14px; font-weight: 700;
+}
+.step h3 { font-size: 17px; margin-bottom: 4px; }
+.step p { color: var(--ink2); font-size: 13.5px; line-height: 1.8; }
+
+/* faq + cta */
+.faq-layout { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: flex-start; }
+.faq-col { flex: 1 1 400px; min-width: 280px; }
+.faq-cta { flex: 1 1 300px; }
+.faq details { border-bottom: 1px solid var(--hairline); }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 36px 18px 2px; position: relative; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--ink2); font-size: 1.2rem; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { color: var(--ink2); font-size: 13.5px; line-height: 1.9; padding: 0 2px 20px; max-width: 38em; }
+.faq-cta {
+  border-radius: 24px; padding: 30px 28px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow);
+}
+.faq-cta h2 { font-size: clamp(22px, 3vw, 28px); }
+.faq-cta p { margin-top: 12px; color: var(--ink2); font-size: 13.5px; line-height: 1.8; }
+.faq-cta .cta { margin-top: 22px; }
+/* footer */
+footer { border-top: 1px solid var(--hairline); padding: 28px 0 36px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.foot .brand { font-size: 15px; }
+.foot .brand img { width: 24px; height: 24px; border-radius: 6px; }
+.foot nav { display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 700; }
+.foot nav a:hover { color: var(--link); }
+.disclaimer { margin-top: 20px; font-size: 11.5px; color: var(--ink2); line-height: 1.8; max-width: 44em; }
+
 </style>
+<link rel="preconnect" href="https://shogo82148.github.io" crossorigin>
+<!-- 只載入實際用到的字重：500（內文）、700（標題） -->
+<link href="https://shogo82148.github.io/genjyuugothic-subsets/GenJyuuGothicX-Medium/GenJyuuGothicX-Medium.css" rel="stylesheet">
+<link href="https://shogo82148.github.io/genjyuugothic-subsets/GenJyuuGothicX-Bold/GenJyuuGothicX-Bold.css" rel="stylesheet">
 </head>
-<body>
-  <h1>Acupoint</h1>
-  <p>Learn acupoints with AR-guided face &amp; hand tracking.</p>
-  <nav>
-    <a href="/privacy">Privacy Policy</a>
-    <a href="/support">Support</a>
-  </nav>
+<body id="top">
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="回到穴位美顏首頁頂端">
+      <img src="assets/icon.png" width="32" height="32" alt="穴位美顏 App 圖示">
+      <span>穴位美顏</span>
+    </a>
+    <a class="pill" href="https://apps.apple.com/app/id6499210069" data-app-store-cta data-cta-location="nav">下載 App</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" data-section="hero">
+    <div class="hero-copy">
+      <span class="badge">AR 臉部穴位教學</span>
+      <h1>為你的臉部保養，<br>找到清楚的起點</h1>
+      <p class="lede">打開相機，穴位浮現在你臉上。前置鏡頭即時追蹤臉部輪廓，把 16 個臉部穴位直接標記出來——位置、手法、注意事項，看到就會按，不用再對著平面圖猜。</p>
+      <div class="hero-cta">
+        <a class="cta" href="https://apps.apple.com/app/id6499210069" data-app-store-cta data-cta-location="hero"><span>在 App Store 下載</span></a>
+        <a class="pill" href="#features">看看怎麼運作</a>
+      </div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone">
+        <img src="assets/guided-session-phone.webp" width="852" height="1846" alt="穴位美顏 App 在深石墨色手機中的引導按壓畫面：太陽穴按壓計時中，畫面顯示輕輕按壓與 15 秒進度" loading="eager" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section id="features" data-section="features">
+    <div class="wrap">
+      <h2>跟著做，不用猜</h2>
+      <p class="sub">前置鏡頭即時追蹤臉部輪廓的 AR 穴位教學。</p>
+      <div class="cards">
+        <div class="card">
+          <div class="kicker">AR GUIDE</div>
+          <h3>穴位畫在你臉上</h3>
+          <p>前置鏡頭即時追蹤臉部 3D 輪廓，迎香、印堂、太陽等 16 個臉部穴位即時標記；轉頭、做表情，標記都跟著動。</p>
+        </div>
+        <div class="card">
+          <div class="kicker">GUIDED PRESS</div>
+          <h3>引導按壓，帶著你做</h3>
+          <p>每個穴位附位置說明、按摩手法與注意事項，按壓有計時引導。過程中感到不適，隨時停下來。</p>
+        </div>
+        <div class="card">
+          <div class="kicker">7-DAY HABIT</div>
+          <h3>七天，養成你的節奏</h3>
+          <p>跟著規劃好的七天流程，一天幾分鐘。保健這件事，從「今天有沒有做」變成「今天做了第幾天」。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" data-section="how">
+    <div class="wrap">
+      <h2>從認識穴位，到開始練習</h2>
+      <p class="sub">三步，把自我照護變成日常。</p>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <div>
+            <h3>找到想了解的穴位</h3>
+            <p>從搜尋與探索開始，查看穴位位置、用途與按壓說明。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <div>
+            <h3>打開相機，跟著引導做</h3>
+            <p>AR 把穴位標記在你臉上，按壓有計時引導，跟著節奏就好。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <div>
+            <h3>建立自己的節奏</h3>
+            <p>收藏常用穴位、累積七天紀錄，讓日常自我照護更容易持續。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-section="trust">
+    <div class="wrap">
+      <h2>相機與資料，都說清楚</h2>
+      <p class="sub">先講規則，再談功能。</p>
+      <div class="cards">
+        <div class="card">
+          <div class="kicker">PRIVACY</div>
+          <h3>相機影像不上傳</h3>
+          <p>臉部影像只在你的 iPhone 上即時處理，不錄製、不儲存、不上傳。</p>
+        </div>
+        <div class="card">
+          <div class="kicker">NOT MEDICAL</div>
+          <h3>內容不是醫療建議</h3>
+          <p>提供一般自我照護與學習資訊，不是診斷或治療；按壓不適請立即停止並諮詢專業人員。</p>
+        </div>
+        <div class="card">
+          <div class="kicker">YOUR DATA</div>
+          <h3>紀錄由你掌握</h3>
+          <p>習慣紀錄存在你的裝置上；登入後收藏與進度可同步雲端，依<a href="https://acupoint.app/privacy/" style="color: var(--link); border-bottom: 1px solid currentColor;">隱私權政策</a>處理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" data-section="faq">
+    <div class="wrap faq-layout">
+      <div class="faq-col">
+        <h2>下載前，先確認這些事</h2>
+        <div class="faq" style="margin-top: 28px;">
+          <details>
+            <summary>App 內容可以當成醫療判斷嗎？</summary>
+            <p>不可以。內容用於一般自我照護與學習，不構成診斷、治療或醫療建議。按壓時若感到疼痛或不適，請立即停止並諮詢合格專業人員。</p>
+          </details>
+          <details>
+            <summary>臉部影像會被上傳嗎？</summary>
+            <p>不會。相機影像只在你的 iPhone 上即時處理，不錄製、不儲存、不上傳。登入後的收藏與進度可同步到雲端；使用與診斷資料依隱私權政策處理。</p>
+          </details>
+          <details>
+            <summary>App 需要付費嗎？</summary>
+            <p>下載免費，不用先輸入任何付款資訊。部分進階內容屬於付費方案 Acupoint Plus，實際方案與價格以 App 內顯示為準。</p>
+          </details>
+          <details>
+            <summary>我的 iPhone 可以用嗎？</summary>
+            <p>支援 iOS 17（含）以上的 iPhone，也就是 iPhone XS／XR 之後的機型。AR 追蹤使用 iPhone 內建鏡頭，不需要任何外接裝置。</p>
+          </details>
+          <details>
+            <summary>可以把 AR 畫面錄下來分享嗎？</summary>
+            <p>可以。AR 畫面支援一鍵錄影，影片存在你的裝置上，要不要分享、分享給誰，都由你決定——把穴位位置直接錄給爸媽、朋友看，用看的比用說的直觀。</p>
+          </details>
+        </div>
+      </div>
+      <aside class="faq-cta" aria-labelledby="download-heading">
+        <h2 id="download-heading">從第一個穴位開始。</h2>
+        <p>免費下載，打開相機，讓穴位浮現在你臉上。</p>
+        <a class="cta" href="https://apps.apple.com/app/id6499210069" data-app-store-cta data-cta-location="faq"><span>在 App Store 下載</span></a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span class="brand"><img src="assets/icon.png" width="24" height="24" alt="">穴位美顏<span style="font-size: 12px; font-weight: 500; color: var(--ink2);">acupoint.app</span></span>
+      <nav>
+        <a href="https://acupoint.app/privacy/">隱私權政策</a>
+        <a href="https://acupoint.app/support/">支援</a>
+        <a href="mailto:support@acupoint.app">support@acupoint.app</a>
+      </nav>
+    </div>
+    <p class="disclaimer">本 App 提供一般自我照護與學習資訊，不構成醫療建議。如有身體不適或健康相關問題，請諮詢合格的醫療或中醫專業人士。© 2026 Acupoint</p>
+  </div>
+</footer>
+
 </body>
 </html>
