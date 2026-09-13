@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Acupoint</title>
+<meta name="description" content="How Acupoint handles your data: camera images are processed on your device only and are never recorded, stored, or transmitted. Covers account data, cloud sync, and your choices.">
+<link rel="canonical" href="https://acupoint.app/privacy/">
 <style>
   :root { color-scheme: light dark; }
   body {
@@ -24,12 +26,11 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<p class="meta">Acupoint (the “App”) &middot; Last updated: 27 June 2026</p>
+<p class="meta">Acupoint (the “App”) &middot; Last updated: 13 September 2026 &middot; Version 2.0.0</p>
 
 <p>This Privacy Policy explains what information the Acupoint app collects, how it is
-used, and the choices you have. Acupoint is an acupoint-learning app with optional
-AR-based face tracking. We aim to collect as little personal data as
-possible. By using the App you agree to the practices described below.</p>
+used, and the choices you have. Acupoint provides facial acupoint learning and
+guided facial care, including optional camera-based guidance.</p>
 
 <h2>1. Who we are</h2>
 <p>Acupoint is operated by the developer of the App (“we”, “us”). If you have any
@@ -42,29 +43,50 @@ questions about this policy or your data, contact us at
   <em>Sign in with Apple</em> or <em>Google Sign-In</em>. We receive a user identifier
   and, depending on what you allow, your name and email address. Signing in is
   optional; you can use core features as a guest.</li>
-  <li><strong>App content you create.</strong> Items such as your saved acupoint
-  favorites and progress. If you are signed in, this content is synced to our cloud
-  database so it is available across your devices.</li>
-  <li><strong>Purchases.</strong> If you buy Acupoint Plus, the purchase is processed
-  by Apple through the App Store. We receive your purchase/entitlement status to
-  unlock features. <strong>We never receive or store your payment-card details.</strong></li>
-  <li><strong>Usage &amp; diagnostics.</strong> We collect anonymized analytics about
-  how the App is used (for example, which screens are opened and whether features
-  work), and basic crash/performance data, to improve the App.</li>
-  <li><strong>Push notification token.</strong> If you enable reminders/notifications,
-  we use a device push token to deliver them.</li>
-  <li><strong>Camera (AR features only).</strong> When you use the AR face-tracking
-  feature, the App accesses your camera. <strong>Camera images are
-  processed in real time on your device only and are never recorded, stored, or
-  transmitted to us or any third party.</strong> The camera is used solely to locate
-  acupoints on screen.</li>
+  <li><strong>Favorites and legacy progress.</strong> Favorites and older habit
+  profile/progress records are stored on your device when you use the App as a
+  guest. Signing in enables account-based cloud synchronization of that content.</li>
+  <li><strong>Facial care records.</strong> The full facial care session history,
+  including completion dates, routes, and your optional comfort response, is stored
+  locally on your device. It is separate from legacy cloud-synced progress.
+  Limited events about the session, including the selected route and an optional
+  comfort response you submit, are also sent to analytics. These responses are
+  optional and are not camera recordings or a medical assessment.</li>
+  <li><strong>Purchases.</strong> Apple processes the Acupoint Plus one-time purchase
+  and the monthly/yearly facial care subscriptions. We use verified transaction
+  and entitlement information to unlock and restore access. Analytics may include
+  product and transaction identifiers, purchase outcome, currency, and price.
+  <strong>We do not receive your payment-card details.</strong></li>
+  <li><strong>Usage and diagnostics.</strong> Firebase services collect usage events,
+  such as screens opened, searches entered in the App, feature interactions, session
+  duration, and notification interactions, together with app/installation identifiers,
+  device and operating-system information, and general location derived from network
+  information. Crash reports include stack traces and diagnostic information.
+  Starting with version 2.0.0, the App does not set your login account ID as the
+  Analytics or Crashlytics user ID. We clear values set by older versions and no
+  longer attach the push token to crash reports. SDK identifiers remain, so this
+  does <strong>not</strong> mean all analytics are anonymous or that no data is collected.</li>
+  <li><strong>Notifications.</strong> Messaging services use installation identifiers
+  and push tokens. When eligible and enabled, a token is associated with your signed-in
+  account to deliver notifications. Local facial care reminders are scheduled on
+  your device. Turning off notification permission stops notification delivery; it
+  does not by itself disable all Firebase analytics or installation identifiers.</li>
+  <li><strong>Feedback.</strong> If you send feedback, we receive your account ID,
+  message, feedback category, app and operating-system versions, device model,
+  submission time, and any contact information you choose to include, so we can
+  investigate or respond. Avoid including sensitive information in free-text fields.</li>
+  <li><strong>Camera (AR features only).</strong> The front camera and face tracking
+  support facial acupoint positioning and facial care route guidance.
+  <strong>Camera frames and face geometry are processed in real time on your device;
+  the App does not record, store, or upload them to us or third parties.</strong></li>
 </ul>
 
 <h2>3. How we use information</h2>
 <ul>
-  <li>To provide and sync your favorites, progress, and account.</li>
-  <li>To unlock and restore your Acupoint Plus purchase.</li>
-  <li>To understand usage and fix problems so we can improve the App.</li>
+  <li>To provide your account, sync favorites and legacy progress, and keep local facial care records.</li>
+  <li>To unlock and restore purchases and subscriptions.</li>
+  <li>To understand usage, respond to feedback, and fix problems.</li>
+  <li>To configure feature availability and compatibility through Remote Config.</li>
   <li>To send the reminders/notifications you have opted into.</li>
 </ul>
 <p>We do <strong>not</strong> sell your personal data, and we do not use your data for
@@ -76,18 +98,32 @@ third-party advertising.</p>
   <li><strong>Apple</strong> — Sign in with Apple, App Store purchases, push
   notification delivery.</li>
   <li><strong>Google Firebase (Google LLC)</strong> — authentication, cloud database
-  for syncing your content, analytics, and crash reporting.</li>
+  for syncing account content and receiving feedback, analytics, crash reporting,
+  remote configuration, and messaging.</li>
   <li><strong>Google Sign-In (Google LLC)</strong> — optional account sign-in.</li>
 </ul>
 <p>These providers handle your data under their own privacy policies and applicable
 data-processing terms.</p>
+<p>Google Analytics account-level data-sharing settings also allow Google to use
+Analytics data for service improvement, aggregated business insights, technical
+support, and account recommendations under its applicable terms. Google signals
+and advertising personalization are disabled for this App's Analytics property.
+Disabling these features does not remove analytics data already collected.</p>
 
 <h2>5. Data retention &amp; deletion</h2>
-<p>We keep your account content for as long as your account exists. You can
-<strong>delete your account and associated data at any time from within the App</strong>
-(Settings &rarr; Delete Account). Deleting the App from your device without deleting
-your account does not remove cloud-synced data. To request deletion or a copy of your
-data, contact <a href="mailto:support@acupoint.app">support@acupoint.app</a>.</p>
+<p>You can request account deletion in Settings &rarr; Delete Account. This removes
+the authentication account and associated cloud profile, favorites, legacy progress,
+push-token records, and submitted feedback through the App's deletion flow. If an
+error is reported, deletion may not have finished; retry or contact us. Uninstalling
+the App alone does not delete your cloud account. Local facial care history can be
+cleared in the App's data settings.</p>
+<p>Clearing an SDK user ID, signing out, or deleting an account does not retroactively
+erase analytics or crash reports already collected, including records sent by older
+versions or queued for upload. Those records are subject to the service's retention
+settings and deletion processes; local records and cloud account deletion are
+separate. Deleting an account also does not cancel an Apple subscription; manage
+subscriptions in your Apple account settings. For a copy or deletion request,
+contact <a href="mailto:support@acupoint.app">support@acupoint.app</a>.</p>
 
 <h2>6. Children’s privacy</h2>
 <p>Acupoint is not directed to children under 13 (or the equivalent minimum age in
